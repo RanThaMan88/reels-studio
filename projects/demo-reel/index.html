@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070b14;
+        --surface: rgba(15, 23, 42, 0.72);
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: #38bdf833;
+        --font-display: "Inter", "DejaVu Sans", system-ui, -apple-system, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 18%, var(--accent-soft), transparent 46%),
+          radial-gradient(circle at 85% 78%, rgba(99, 102, 241, 0.28), transparent 50%),
+          linear-gradient(160deg, #050811 0%, #0b1224 55%, #070b14 100%);
+      }
+      #bg-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+      .bg-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(5, 8, 17, 0.55) 0%, rgba(5, 8, 17, 0.78) 100%);
+        z-index: 1;
+      }
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 72px 72px;
+        z-index: 2;
+      }
+      .orb {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+        filter: blur(28px);
+        top: 260px;
+        left: 260px;
+        z-index: 2;
+      }
+      .safe-zone {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        padding: 150px 84px 280px 84px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 2px solid var(--accent);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .badge-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 18px var(--accent);
+      }
+      .hero-card {
+        margin-top: 72px;
+        padding: 48px;
+        border-radius: 36px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      }
+      .hero-kicker {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      .hero-title {
+        font-size: 74px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .waveform {
+        margin-top: 44px;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        height: 64px;
+      }
+      .bar {
+        flex: 1;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--accent), rgba(255, 255, 255, 0.25));
+        height: 18px;
+      }
+      .caption-stage {
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+      .caption-chunk {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        align-content: center;
+        gap: 18px;
+        opacity: 0;
+        transform: translateY(24px) scale(0.92);
+      }
+      .caption-word {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+        padding: 6px 14px;
+        border-radius: 16px;
+        transition: none;
+      }
+      .caption-word.active {
+        color: #070b14;
+        background: var(--accent);
+        text-shadow: none;
+      }
+      .progress-wrap {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12.91"
+      data-width="1080"
+      data-height="1920"
+    >
+      
+      <div class="grid-overlay"></div>
+      <div id="orb" class="orb"></div>
+
+      <audio
+        id="narration"
+        class="clip"
+        src="assets/narration.wav"
+        data-start="0"
+        data-duration="12.309"
+        data-track-index="1"
+      ></audio>
+
+      <div class="safe-zone">
+        <div>
+          <div class="top-bar">
+            <div id="badge" class="badge">
+              <span class="badge-dot"></span>
+              <span>OPEN SOURCE</span>
+            </div>
+          </div>
+
+          <div id="hero" class="hero-card">
+            <div class="hero-kicker">OPEN-SOURCE REELS STUDIO</div>
+            <h1 class="hero-title">Build Viral Reels Locally For Free</h1>
+            <div id="waveform" class="waveform"></div>
+          </div>
+        </div>
+
+        <div id="captions" class="caption-stage"></div>
+
+        <div class="progress-wrap">
+          <div id="progress" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CHUNKS = [{"text": "You do not", "start": 0.0, "end": 0.34, "words": [{"word": "You", "start": 0.0, "end": 0.08}, {"word": "do", "start": 0.08, "end": 0.16}, {"word": "not", "start": 0.16, "end": 0.34}]}, {"text": "need paid subscriptions", "start": 0.34, "end": 1.08, "words": [{"word": "need", "start": 0.34, "end": 0.54}, {"word": "paid", "start": 0.54, "end": 0.72}, {"word": "subscriptions", "start": 0.72, "end": 1.08}]}, {"text": "to make crisp", "start": 1.08, "end": 2.12, "words": [{"word": "to", "start": 1.08, "end": 1.72}, {"word": "make", "start": 1.72, "end": 1.84}, {"word": "crisp", "start": 1.84, "end": 2.12}]}, {"text": "animated reels.", "start": 2.12, "end": 3.1, "words": [{"word": "animated", "start": 2.12, "end": 2.58}, {"word": "reels.", "start": 2.58, "end": 3.1}]}, {"text": "Kakoro voices your", "start": 3.94, "end": 4.82, "words": [{"word": "Kakoro", "start": 3.94, "end": 4.16}, {"word": "voices", "start": 4.16, "end": 4.46}, {"word": "your", "start": 4.46, "end": 4.82}]}, {"text": "script locally,", "start": 4.82, "end": 5.38, "words": [{"word": "script", "start": 4.82, "end": 5.04}, {"word": "locally,", "start": 5.04, "end": 5.38}]}, {"text": "Faster Whisper syncs", "start": 6.28, "end": 7.06, "words": [{"word": "Faster", "start": 6.28, "end": 6.28}, {"word": "Whisper", "start": 6.28, "end": 6.72}, {"word": "syncs", "start": 6.72, "end": 7.06}]}, {"text": "every word,", "start": 7.06, "end": 7.66, "words": [{"word": "every", "start": 7.06, "end": 7.34}, {"word": "word,", "start": 7.34, "end": 7.66}]}, {"text": "and Hyperframes renders", "start": 8.2, "end": 9.22, "words": [{"word": "and", "start": 8.2, "end": 8.22}, {"word": "Hyperframes", "start": 8.22, "end": 8.8}, {"word": "renders", "start": 8.8, "end": 9.22}]}, {"text": "studio motion graphics", "start": 9.22, "end": 10.58, "words": [{"word": "studio", "start": 9.22, "end": 9.66}, {"word": "motion", "start": 9.66, "end": 9.98}, {"word": "graphics", "start": 9.98, "end": 10.58}]}, {"text": "straight to MP4.", "start": 10.58, "end": 12.06, "words": [{"word": "straight", "start": 10.58, "end": 11.1}, {"word": "to", "start": 11.1, "end": 11.44}, {"word": "MP4.", "start": 11.44, "end": 12.06}]}, {"text": "...", "start": 12.06, "end": 12.12, "words": [{"word": "...", "start": 12.06, "end": 12.12}]}, {"text": "...", "start": 12.12, "end": 12.28, "words": [{"word": "...", "start": 12.12, "end": 12.28}]}];
+      const TOTAL_DURATION = 12.91;
+
+      // Build decorative audio bars
+      const wf = document.getElementById("waveform");
+      const bars = [];
+      for (let i = 0; i < 20; i++) {
+        const b = document.createElement("div");
+        b.className = "bar";
+        wf.appendChild(b);
+        bars.push(b);
+      }
+
+      // Build word-level caption DOM nodes
+      const stage = document.getElementById("captions");
+      const chunkEls = CHUNKS.map((chunk, cIdx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "caption-chunk";
+        wrap.id = `chunk-${cIdx}`;
+        const wordEls = chunk.words.map((w, wIdx) => {
+          const span = document.createElement("span");
+          span.className = "caption-word";
+          span.id = `word-${cIdx}-${wIdx}`;
+          span.textContent = w.word;
+          wrap.appendChild(span);
+          return { el: span, ...w };
+        });
+        stage.appendChild(wrap);
+        return { el: wrap, chunk, wordEls };
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Opening entrance
+      tl.fromTo(
+        "#badge",
+        { opacity: 0, y: -30 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#hero",
+        { opacity: 0, y: 48, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" },
+        0.12
+      );
+
+      // Ambient orb drift + progress bar
+      tl.to("#orb", { x: 90, y: 140, scale: 1.18, duration: TOTAL_DURATION, ease: "sine.inOut" }, 0);
+      tl.to("#progress", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
+
+      // Deterministic waveform pulse across timeline
+      bars.forEach((bar, i) => {
+        const beats = Math.max(4, Math.floor(TOTAL_DURATION * 3));
+        for (let b = 0; b < beats; b++) {
+          const t = (b / beats) * TOTAL_DURATION;
+          const h = 16 + Math.round((Math.sin(b * 1.4 + i * 0.7) * 0.5 + 0.5) * 46);
+          tl.to(bar, { height: h, duration: TOTAL_DURATION / beats, ease: "sine.inOut" }, t);
+        }
+      });
+
+      // Synchronized caption chunks + karaoke active-word highlight
+      chunkEls.forEach(({ el, chunk, wordEls }, idx) => {
+        const start = Math.max(0, chunk.start);
+        const nextStart = idx + 1 < chunkEls.length ? chunkEls[idx + 1].chunk.start : TOTAL_DURATION;
+        const end = Math.min(nextStart, Math.max(chunk.end + 0.12, start + 0.25));
+
+        tl.to(
+          el,
+          { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(1.8)" },
+          start
+        );
+        tl.to(
+          el,
+          { opacity: 0, y: -18, scale: 0.95, duration: 0.1, ease: "power2.in" },
+          Math.max(start + 0.15, end - 0.08)
+        );
+
+        wordEls.forEach((wObj) => {
+          const wStart = Math.max(start, wObj.start);
+          const wEnd = Math.max(wStart + 0.08, wObj.end);
+          tl.set(wObj.el, { className: "caption-word active" }, wStart);
+          tl.to(wObj.el, { scale: 1.08, duration: 0.08, ease: "power2.out" }, wStart);
+          tl.set(wObj.el, { className: "caption-word" }, wEnd);
+          tl.to(wObj.el, { scale: 1.0, duration: 0.08, ease: "power2.in" }, wEnd);
+        });
+      });
+
+      // Keep timeline spanning full duration
+      tl.set({}, {}, TOTAL_DURATION);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

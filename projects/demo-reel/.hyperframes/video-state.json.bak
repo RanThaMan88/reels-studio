@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "historyId": "6890f648-6bf9-480d-8e02-18df10c9b907",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "e3482479a509c30ea36cc4251a9bdcc286ce656f08471ba1015ca5bb212fd306",
+      "content": "/home/antigravity/.cache/hyperframes/history/6890f648-6bf9-480d-8e02-18df10c9b907/blobs/e3/e3482479a509c30ea36cc4251a9bdcc286ce656f08471ba1015ca5bb212fd306"
+    },
+    "index.html": {
+      "hash": "c3e0eb3b3fddfc9c52a1ee3e35274b4bac0f6b067ee018235576f3d094779021",
+      "content": "/home/antigravity/.cache/hyperframes/history/6890f648-6bf9-480d-8e02-18df10c9b907/blobs/c3/c3e0eb3b3fddfc9c52a1ee3e35274b4bac0f6b067ee018235576f3d094779021"
+    },
+    "meta.json": {
+      "hash": "50794a079f5a6da7f0fa87b80994b924310a5d62725b486511fd47f08934f7fe",
+      "content": "/home/antigravity/.cache/hyperframes/history/6890f648-6bf9-480d-8e02-18df10c9b907/blobs/50/50794a079f5a6da7f0fa87b80994b924310a5d62725b486511fd47f08934f7fe"
+    },
+    "transcript.json": {
+      "hash": "20ac45c7d2cefab58bf4bf3ab31b5f4704cf1135e19b7a7d211af854980a4fee",
+      "content": "/home/antigravity/.cache/hyperframes/history/6890f648-6bf9-480d-8e02-18df10c9b907/blobs/20/20ac45c7d2cefab58bf4bf3ab31b5f4704cf1135e19b7a7d211af854980a4fee"
+    },
+    "assets/narration.wav": {
+      "hash": "1d979ffe499e549886567b1a62a0d935c110e997e313bb7305541d98c50647ee",
+      "content": "/home/antigravity/.cache/hyperframes/history/6890f648-6bf9-480d-8e02-18df10c9b907/blobs/1d/1d979ffe499e549886567b1a62a0d935c110e997e313bb7305541d98c50647ee"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "55ed57e2-5705-401f-b087-9627a0191d61",
+      "completedAt": 1798253526306,
+      "output": "/home/antigravity/reels-studio/export/demo-reel.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  }
+}

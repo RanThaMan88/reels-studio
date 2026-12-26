@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+models/
+export/*.mp4
+export/*.srt
+audio/*.wav
+audio/*.mp3
+raw-videos/*.mp4
+raw-videos/*.mov
+style-reference/*.mp4
+style-reference/*.mov
+projects/*/assets/*.wav
+projects/*/assets/*.mp3
+projects/*/assets/*.mp4
+.DS_Store
